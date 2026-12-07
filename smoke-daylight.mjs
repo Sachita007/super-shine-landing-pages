@@ -58,14 +58,14 @@ try {
   await send('Fetch.enable', { patterns: [{ urlPattern: '*prototype.js*', requestStage: 'Request' }] });
   await send('Page.navigate', { url: new URL('daylight.html', site).href });
   await until(() => pausedScript && formRequests.size === 2, 'both iframe navigations before page JavaScript');
-  assert.equal(await evaluate('document.querySelector("#variant-label").textContent'), '');
+  assert.equal(await evaluate('typeof renderVariant'), 'undefined');
   await evaluate('window.initialFrames = [...document.querySelectorAll(".ghl-form-frame")]');
   assert.equal(await evaluate('initialFrames.length'), 2);
   console.log('PASS: both real iframes started while page-building JavaScript was blocked.');
 
   await send('Fetch.continueRequest', { requestId: pausedScript });
   await send('Fetch.disable');
-  await until(() => evaluate('document.querySelector("#variant-label").textContent.startsWith("F —")'), 'page initialization');
+  await until(() => evaluate('typeof renderVariant === "function" && document.getElementById("app").dataset.variant === "F"'), 'page initialization');
   await until(() => evaluate('initialFrames.every(f => f.style.visibility === "visible")'), 'GHL frame visibility');
   await evaluate('renderVariant("F", true)');
   assert.equal(await evaluate('initialFrames.every((f, i) => f === document.querySelectorAll(".ghl-form-frame")[i])'), true);
@@ -80,10 +80,8 @@ try {
   console.log('PASS: desktop and mobile forms retain their full height without horizontal overflow.');
 
   await evaluate('renderVariant("A", true)');
-  assert.equal(await evaluate('document.querySelector(".ghl-form-frame") === null && !!document.querySelector(".quote-form")'), true);
-  await evaluate('history.back()');
-  await until(() => evaluate('document.body?.classList.contains("variant-f") && document.querySelectorAll(".ghl-form-frame").length === 2'), 'back navigation to static F');
-  console.log('PASS: Variant A remains a preview; browser Back returns to the live F page.');
+  assert.equal(await evaluate('document.body.classList.contains("variant-f") && initialFrames.every((f, i) => f === document.querySelectorAll(".ghl-form-frame")[i]) && !document.querySelector(".prototype-switcher")'), true);
+  console.log('PASS: the live F page is locked to F, keeps its forms, and has no design switcher.');
 
   // Simulate only the provider's parent-window messages; never submit a lead.
   assert.equal(await evaluate(`(() => {
