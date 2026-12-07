@@ -19,6 +19,8 @@ const html = (await readFile(new URL('index.html', import.meta.url), 'utf8'))
   .replace('<meta name="description" content="Explore six Super Shine Auto Detailing ceramic coating landing page prototypes.">',
     '<meta name="description" content="Premium 10-year ceramic coating in Stockton, CA for just $499 (normally $1,200). Local, multi-certified coating experts rated 4.9 on Google. Get a free quote.">')
   .replace('<body>', '<body class="variant-f">')
+  // The live page has no design switcher.
+  .replace(/  <nav class="prototype-switcher"[\s\S]*?<\/nav>\n/, '')
   .replace('<div id="app"></div>', `<div id="app" data-variant="F">${markup}</div>`)
   .replace('  <script src="shared.js',
     '  <script id="ghl-form-embed" src="https://link.msgsndr.com/js/form_embed.js" async></script>\n  <script src="shared.js')

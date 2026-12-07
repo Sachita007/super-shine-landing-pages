@@ -533,3 +533,40 @@ body.variant-f .qx-note { font-size: 12px; }
 @media (max-width: 760px) {
   body.variant-f .daylight-copy > p, body.variant-f .studio-statement p { font-size: 15px; }
 }
+
+/* Hero call button: calls are the main goal, so the number is the button label on every screen size. */
+body.variant-f .hero-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+body.variant-f .hero-buttons .hero-call { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; font-size: 17px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
+body.variant-f .hero-buttons .hero-call svg { flex: none; }
+@media (max-width: 760px) {
+  body.variant-f .daylight-copy .hero-buttons { display: flex; margin-top: 18px; }
+  body.variant-f .daylight-copy .hero-buttons .text-link { display: none; }
+  body.variant-f .hero-buttons .hero-call { width: 100%; justify-content: center; font-size: 18px; padding: 16px 20px; }
+}
+/* 1001–1199px: the copy column is too narrow for three step cards, so they stack like on mobile. */
+@media (min-width: 1001px) and (max-width: 1199px) {
+  body.variant-f .qx-steps { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  body.variant-f .qx-steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 12px; align-items: center; padding: 12px 16px; }
+  body.variant-f .qx-steps i { grid-row: span 2; margin: 0; }
+}
+
+/* Header call: a clear pill button with a phone icon, since calls are the main goal. */
+html body.variant-f .header-call { display: inline-flex; align-items: center; gap: 10px; padding: 5px 18px 5px 5px; min-height: 0; border-radius: 999px; color: #fff; font-size: 15px; font-weight: 700; letter-spacing: .01em; background: linear-gradient(135deg, #8e3bb5, #b45dd3); box-shadow: 0 8px 22px #a848c055, inset 0 0 0 1px #ffffff2e; transition: transform .25s, box-shadow .25s; }
+html body.variant-f .header-call:hover { transform: translateY(-2px); box-shadow: 0 12px 28px #a848c077, inset 0 0 0 1px #ffffff47; color: #fff; }
+html body.variant-f .header-call .phone-symbol { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin: 0; border: 0; border-radius: 50%; color: #fff; background: #ffffff2b; }
+html body.variant-f .header-call .phone-symbol svg { width: 16px; height: 16px; }
+@media (max-width: 760px) {
+  html body.variant-f .header-call { gap: 7px; min-height: 40px; padding: 4px 13px 4px 5px; font-size: 13px; }
+  html body.variant-f .header-call .phone-symbol { width: 28px; height: 28px; }
+  html body.variant-f .header-call .phone-symbol svg { width: 14px; height: 14px; }
+}
+@media (max-width: 380px) {
+  html body.variant-f .header-call { font-size: 12px; padding-right: 11px; }
+}
+
+/* Bottom quote section: a call button in the outer card, beside the Google rating. */
+body.variant-f .qx-foot .qx-parent-call { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; font-size: 17px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
+body.variant-f .qx-foot .qx-parent-call svg { flex: none; }
+@media (max-width: 760px) {
+  body.variant-f .qx-foot .qx-parent-call { width: 100%; justify-content: center; font-size: 18px; padding: 16px 20px; }
+}

@@ -28,11 +28,10 @@ function VariantA() {
 const variants = {A: {name: 'Midnight Studio', render: VariantA}, B: {name: 'The Atelier', render: window.VariantB}, C: {name: 'Performance', render: window.VariantC}, D: {name: 'Purple Noir', render: window.VariantD}, E: {name: 'Silver Signature', render: window.VariantE}, F: {name: 'Daylight Studio'}};
 const keys = Object.keys(variants);
 let current;
-// The pre-rendered Daylight page (F) is the live landing page. Off localhost it is locked to F so
-// in-page #links (popstate), arrow keys or ?variant= can never swap in a preview-only design.
-const isLocalPreview = ['localhost','127.0.0.1','[::1]',''].includes(location.hostname);
+// The pre-rendered Daylight page (F) is the live landing page. It is always locked to F, with no
+// design switcher, so in-page #links (popstate), arrow keys or ?variant= never swap in another design.
 const initialVariant = document.getElementById('app').dataset.variant || 'A';
-const liveLocked = initialVariant === 'F' && !isLocalPreview;
+const liveLocked = initialVariant === 'F';
 const quoteDialog = document.getElementById('quote-dialog');
 let quoteTrigger;
 function renderVariant(key, updateUrl = false) {
@@ -65,7 +64,8 @@ function renderVariant(key, updateUrl = false) {
     quoteForm.querySelector('input').autofocus = true;
     dialogForm.append(quoteForm);
   }
-  document.getElementById('variant-label').textContent = `${current} — ${variants[current].name}`;
+  const variantLabel = document.getElementById('variant-label');
+  if (variantLabel) variantLabel.textContent = `${current} — ${variants[current].name}`;
   // The live page (F) keeps its SEO title from build-daylight.mjs.
   if (current !== 'F') document.title = `${variants[current].name} | Super Shine Auto Detailing`;
   document.querySelectorAll('.variant-dots a').forEach(a => {
@@ -75,7 +75,7 @@ function renderVariant(key, updateUrl = false) {
   if (updateUrl) window.scrollTo({top: 0, behavior: 'instant'});
 }
 function cycle(direction) { if (liveLocked) return; renderVariant(keys[(keys.indexOf(current) + direction + keys.length) % keys.length], true); }
-document.querySelector('.prototype-switcher').addEventListener('click', event => {
+document.querySelector('.prototype-switcher')?.addEventListener('click', event => {
   const arrow = event.target.closest('[data-direction]');
   if (arrow) cycle(Number(arrow.dataset.direction));
   const link = event.target.closest('.variant-dots a');
@@ -131,5 +131,3 @@ document.addEventListener('submit', event => {
 });
 window.addEventListener('popstate', () => { if (!liveLocked) renderVariant(new URLSearchParams(location.search).get('variant') || initialVariant); });
 renderVariant(new URLSearchParams(location.search).get('variant') || document.getElementById('app').dataset.variant);
-// Keep comparison controls out of non-local deployment previews; all variant URLs still work.
-if (!isLocalPreview) document.querySelector('.prototype-switcher').hidden = true;
