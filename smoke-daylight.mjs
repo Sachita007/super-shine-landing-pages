@@ -1,4 +1,5 @@
 // Read-only browser smoke: no forms are submitted. Start Chrome with --remote-debugging-port=9239.
+// GHL sizes the frame to the styled form (~358px with ghl-form.css); 340px still catches a collapsed frame.
 // Run: node smoke-daylight.mjs [site URL] [Chrome CDP URL]
 import assert from 'node:assert/strict';
 
@@ -74,7 +75,7 @@ try {
   for (const width of [1440, 375]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
     assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
-    assert.equal(await evaluate('[...document.querySelectorAll(".ghl-form-frame")].every(f => f.getBoundingClientRect().height >= 380)'), true);
+    assert.equal(await evaluate('[...document.querySelectorAll(".ghl-form-frame")].every(f => f.getBoundingClientRect().height >= 340)'), true);
   }
   console.log('PASS: desktop and mobile forms retain their full height without horizontal overflow.');
 

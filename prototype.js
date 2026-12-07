@@ -28,11 +28,16 @@ function VariantA() {
 const variants = {A: {name: 'Midnight Studio', render: VariantA}, B: {name: 'The Atelier', render: window.VariantB}, C: {name: 'Performance', render: window.VariantC}, D: {name: 'Purple Noir', render: window.VariantD}, E: {name: 'Silver Signature', render: window.VariantE}, F: {name: 'Daylight Studio'}};
 const keys = Object.keys(variants);
 let current;
+// The pre-rendered Daylight page (F) is the live landing page. Off localhost it is locked to F so
+// in-page #links (popstate), arrow keys or ?variant= can never swap in a preview-only design.
+const isLocalPreview = ['localhost','127.0.0.1','[::1]',''].includes(location.hostname);
+const initialVariant = document.getElementById('app').dataset.variant || 'A';
+const liveLocked = initialVariant === 'F' && !isLocalPreview;
 const quoteDialog = document.getElementById('quote-dialog');
 let quoteTrigger;
 function renderVariant(key, updateUrl = false) {
   if (quoteDialog.open) quoteDialog.close();
-  current = keys.includes(key) ? key : 'A';
+  current = liveLocked ? 'F' : (keys.includes(key) ? key : 'A');
   const app = document.getElementById('app');
   if (current === 'F' && app.dataset.variant !== 'F') {
     const url = new URL('daylight.html', location.href);
@@ -61,14 +66,15 @@ function renderVariant(key, updateUrl = false) {
     dialogForm.append(quoteForm);
   }
   document.getElementById('variant-label').textContent = `${current} — ${variants[current].name}`;
-  document.title = `${variants[current].name} | Super Shine Auto Detailing`;
+  // The live page (F) keeps its SEO title from build-daylight.mjs.
+  if (current !== 'F') document.title = `${variants[current].name} | Super Shine Auto Detailing`;
   document.querySelectorAll('.variant-dots a').forEach(a => {
     if (new URL(a.href).searchParams.get('variant') === current) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
   if (updateUrl) window.scrollTo({top: 0, behavior: 'instant'});
 }
-function cycle(direction) { renderVariant(keys[(keys.indexOf(current) + direction + keys.length) % keys.length], true); }
+function cycle(direction) { if (liveLocked) return; renderVariant(keys[(keys.indexOf(current) + direction + keys.length) % keys.length], true); }
 document.querySelector('.prototype-switcher').addEventListener('click', event => {
   const arrow = event.target.closest('[data-direction]');
   if (arrow) cycle(Number(arrow.dataset.direction));
@@ -123,7 +129,7 @@ document.addEventListener('submit', event => {
   status.hidden = false;
   status.focus();
 });
-window.addEventListener('popstate', () => renderVariant(new URLSearchParams(location.search).get('variant') || (location.pathname.endsWith('/daylight.html') ? 'F' : 'A')));
+window.addEventListener('popstate', () => { if (!liveLocked) renderVariant(new URLSearchParams(location.search).get('variant') || initialVariant); });
 renderVariant(new URLSearchParams(location.search).get('variant') || document.getElementById('app').dataset.variant);
 // Keep comparison controls out of non-local deployment previews; all variant URLs still work.
-if (!['localhost','127.0.0.1','[::1]',''].includes(location.hostname)) document.querySelector('.prototype-switcher').hidden = true;
+if (!isLocalPreview) document.querySelector('.prototype-switcher').hidden = true;
