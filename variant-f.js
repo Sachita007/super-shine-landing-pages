@@ -18,8 +18,8 @@ window.VariantF = () => {
       <img class="daylight-backdrop" src="assets/hero-shop.webp" alt="" width="1600" height="900" fetchpriority="high">
       <div class="container daylight-grid">
         <div class="daylight-copy">
-          <span class="eyebrow holiday-eyebrow"><b>✦ HOLIDAY SPECIAL</b>STOCKTON, CA</span>
-          <h1 id="daylight-title">Stockton's 10-&#8288;Year<br><span>Ceramic Coating.</span></h1>
+          <span class="eyebrow">STOCKTON, CA</span>
+          <h1 id="daylight-title" class="holiday-title"><span>Holiday Special:</span> <b>10-&#8288;Year Ceramic Coating.</b></h1>
           <div class="daylight-offer"><strong>$499</strong><div><s>Normally $1,200</s><span>SAVE $701</span></div></div>
           <p>Exceptional gloss. Everyday protection. Premium ceramic coating with up to a 10-year warranty, applied by your local, multi-certified coating experts in Stockton.</p>
           <div class="hero-buttons"><a class="button hero-call" href="tel:+18559411950" aria-label="Call Super Shine at (855) 941-1950">${phoneIcon}(855) 941-1950</a><a class="text-link" href="#portfolio">See the finish ↗</a></div>

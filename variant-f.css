@@ -581,3 +581,7 @@ body.variant-f .qx-price small.holiday-chip { align-self: center; margin: 0; pad
   body.variant-f .holiday-eyebrow > b { font-size: 12px; padding: 6px 11px; }
   body.variant-f .qx-price small.holiday-chip { flex-basis: auto; }
 }
+
+/* Holiday Special headline: the offer name leads, the service sits under it. */
+body.variant-f .daylight-copy h1.holiday-title > span { display: block; font-size: 1.16em; line-height: 1.02; padding-bottom: .06em; }
+body.variant-f .daylight-copy h1.holiday-title > b { display: block; margin-top: .14em; font-weight: 600; font-size: .7em; line-height: 1.12; text-wrap: balance; }
