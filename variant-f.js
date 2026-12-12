@@ -18,7 +18,7 @@ window.VariantF = () => {
       <img class="daylight-backdrop" src="assets/hero-shop.webp" alt="" width="1600" height="900" fetchpriority="high">
       <div class="container daylight-grid">
         <div class="daylight-copy">
-          <span class="eyebrow">LIMITED-TIME OFFER · STOCKTON, CA</span>
+          <span class="eyebrow holiday-eyebrow"><b>✦ HOLIDAY SPECIAL</b>STOCKTON, CA</span>
           <h1 id="daylight-title">Stockton's 10-&#8288;Year<br><span>Ceramic Coating.</span></h1>
           <div class="daylight-offer"><strong>$499</strong><div><s>Normally $1,200</s><span>SAVE $701</span></div></div>
           <p>Exceptional gloss. Everyday protection. Premium ceramic coating with up to a 10-year warranty, applied by your local, multi-certified coating experts in Stockton.</p>
@@ -99,7 +99,7 @@ window.VariantF = () => {
       <div class="quote-copy qx-copy"><span class="qx-eyebrow">YOUR NEXT GREAT FIRST IMPRESSION</span>
         <h2>Let's Make Your <em>Car Shine.</em></h2>
         <p>Get a free quote for premium 10-year ceramic coating at our Stockton shop. Tell us a little about your vehicle.</p>
-        <div class="qx-price"><strong>$499</strong><div><s>$1,200</s><span class="qx-save">SAVE $701</span></div><small>Limited-time offer</small></div>
+        <div class="qx-price"><strong>$499</strong><div><s>$1,200</s><span class="qx-save">SAVE $701</span></div><small class="holiday-chip">✦ Holiday Special</small></div>
         <ol class="qx-steps" aria-label="What happens after you send the form"><li><i>1</i><b>Send Your Details</b><span>Name, number and vehicle. Under a minute.</span></li><li><i>2</i><b>Get Your Quote</b><span>We reach out to confirm what your car needs.</span></li><li><i>3</i><b>Pick Your Day</b><span>Choose a time, and we bring back the shine.</span></li></ol>
         <div class="qx-foot"><a class="button qx-parent-call" href="tel:+18559411950" aria-label="Call Super Shine at (855) 941-1950">${phoneIcon}(855) 941-1950</a><span class="qx-rating"><b class="stars" aria-hidden="true">★★★★★</b> 4.9 on Google</span></div>
       </div>
